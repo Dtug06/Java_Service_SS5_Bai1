@@ -1,0 +1,60 @@
+## 1. REST yêu cầu dùng danh từ (số nhiều) cho URL
+
+Đúng. Trong REST, URL thường dùng danh từ số nhiều để biểu diễn tài nguyên, không dùng động từ.
+
+* Ví dụ đúng: `/students`, `/products/1`
+* Ví dụ sai: `/getStudents`, `/deleteProduct/1`
+
+
+
+## 2. Ví dụ đúng và sai cho API quản lý sinh viên
+
+### Ví dụ đúng
+
+* `GET /students`
+* `POST /students`
+
+### Ví dụ sai
+
+* `GET /getStudents`
+* `DELETE /removeStudent/1`
+
+
+## 3. Các phương thức HTTP dùng để làm gì?
+
+| Method | Mục đích chính            | Có body không? (thường) |
+| ------ | ------------------------- | ----------------------- |
+| GET    | Lấy dữ liệu               | Không                   |
+| POST   | Tạo mới dữ liệu           | Có                      |
+| PUT    | Cập nhật toàn bộ dữ liệu  | Có                      |
+| PATCH  | Cập nhật một phần dữ liệu | Có                      |
+| DELETE | Xóa dữ liệu               | Thường không            |
+
+
+
+## 4. Phân biệt PUT và PATCH
+Ban đầu: json { "id": 1, "name": "Bút bi", "price": 5000 }
+
+### PUT /products/1
+Body: json { "name": "Bút mực" }
+
+Kết quả: json { "id": 1, "name": "Bút mực", "price": null }
+PUT thường cập nhật toàn bộ object nên các trường không gửi lên có thể bị mất hoặc null.
+
+### PATCH /products/1
+Body: json { "name": "Bút mực" }
+
+
+Kết quả: json { "id": 1, "name": "Bút mực", "price": 5000 }
+
+PATCH chỉ cập nhật trường được gửi lên, các trường khác giữ nguyên.
+## 5. Mã trạng thái HTTP
+
+| Mã  | Ý nghĩa                                  | Tình huống ví dụ                       |
+| --- | ---------------------------------------- | -------------------------------------- |
+| 200 | Thành công                               | GET lấy danh sách sinh viên thành công |
+| 201 | Tạo mới thành công                       | POST tạo sinh viên mới                 |
+| 204 | Thành công nhưng không có dữ liệu trả về | DELETE xóa sản phẩm thành công         |
+| 400 | Request không hợp lệ                     | Thiếu dữ liệu bắt buộc trong body      |
+| 404 | Không tìm thấy tài nguyên                | Không tồn tại sinh viên có id = 10     |
+| 500 | Lỗi phía server                          | Server bị lỗi hoặc exception           |
